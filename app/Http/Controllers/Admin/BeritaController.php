@@ -98,7 +98,7 @@ class BeritaController extends Controller
 
             'status' => [
                 'required',
-                'in:draft,terbit'
+                'in:draft,published'
             ],
 
         ]);
@@ -199,7 +199,7 @@ class BeritaController extends Controller
 
             'status' => [
                 'required',
-                'in:draft,terbit'
+                'in:draft,published'
             ],
 
         ]);

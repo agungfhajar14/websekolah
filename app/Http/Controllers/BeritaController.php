@@ -11,7 +11,7 @@ class BeritaController extends Controller
     public function index(Request $request)
     {
         $query = Berita::with('kategori')
-            ->where('status', 'terbit')
+            ->where('status', 'published')
             ->whereNotNull('tanggal_terbit')
             ->where('tanggal_terbit', '<=', now());
 
@@ -38,20 +38,20 @@ class BeritaController extends Controller
             });
         }
 
-        $beritas = $query
+        $berita = $query
             ->latest('tanggal_terbit')
             ->paginate(9)
             ->withQueryString();
 
-        $kategoris = KategoriBerita::where('status', 'aktif')
+        $kategori = KategoriBerita::where('status', 'aktif')
             ->orderBy('nama')
             ->get();
 
         return view(
             'berita.index',
             compact(
-                'beritas',
-                'kategoris'
+                'berita',
+                'kategori'
             )
         );
     }
@@ -61,7 +61,7 @@ class BeritaController extends Controller
     {
         $berita = Berita::with('kategori')
             ->where('slug', $slug)
-            ->where('status', 'terbit')
+            ->where('status', 'published')
             ->firstOrFail();
 
         // Tambah jumlah views

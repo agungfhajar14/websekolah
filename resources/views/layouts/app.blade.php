@@ -59,22 +59,24 @@
             {{-- Logo --}}
             <a href="{{ url('/') }}" class="flex items-center gap-3">
 
-                <div class="flex h-11 w-11 items-center justify-center rounded-xl
-                            bg-green-600 text-lg font-bold text-white
-                            shadow-green">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl  text-lg font-bold text-white
+                            shadow-green" id="logo">
 
-                    {{ strtoupper(substr(config('app.name', 'W'), 0, 1)) }}
+                <img
+                    src="/logo.jpg"
+                    alt="{{ config('app.name', 'Website Profile') }}"
+                    class="h-auto w-full object-cover">
 
                 </div>
 
                 <div>
 
                     <h1 class="text-lg font-bold tracking-tight text-gray-900">
-                        {{ config('app.name', 'Website Profile') }}
+                        SMK PLUS ASHABULYAMIN
                     </h1>
 
                     <p class="hidden text-xs text-gray-500 sm:block">
-                        Website Resmi
+                        CIANJUR
                     </p>
 
                 </div>
@@ -107,13 +109,13 @@
                 </a>
 
 
-                <a href="{{ url('/about') }}"
+                <a href="{{ url('/berita') }}"
                    class="text-sm font-medium transition
                    {{ request()->is('about')
                         ? 'text-green-600'
                         : 'text-gray-600 hover:text-green-600' }}">
 
-                    Tentang Kami
+                   Berita
 
                 </a>
 
@@ -206,12 +208,11 @@
                     Profile
 
                 </a>
-
-                <a href="{{ url('/about') }}"
+                      <a href="{{ url('/berita') }}"
                    class="block rounded-lg px-4 py-3 text-sm font-medium
                    hover:bg-green-50 hover:text-green-600">
 
-                    Tentang Kami
+                   Berita
 
                 </a>
 
@@ -318,16 +319,17 @@
                     <div class="flex items-center gap-3">
 
                         <div class="flex h-10 w-10 items-center justify-center
-                                    rounded-xl bg-green-600
+                                    rounded-xl
                                     font-bold text-white">
-
-                            {{ strtoupper(substr(config('app.name', 'W'), 0, 1)) }}
-
+                                    <img
+                                        src="/logo.jpg"
+                                        alt="{{ config('app.name', 'Website Profile') }}"
+                                        class="h-auto w-full object-cover">
                         </div>
 
                         <h2 class="font-bold text-gray-900">
 
-                            {{ config('app.name', 'Website Profile') }}
+                          SMK PLUS ASHABULYAMIN
 
                         </h2>
 
@@ -372,12 +374,11 @@
                             Profile
 
                         </a>
-
-                        <a href="{{ url('/about') }}"
+                                       <a href="{{ url('/berita') }}"
                            class="block text-sm text-gray-500
                                   transition hover:text-green-600">
 
-                            Tentang Kami
+                            Berita
 
                         </a>
 

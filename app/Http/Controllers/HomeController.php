@@ -15,7 +15,7 @@ class HomeController extends Controller
             ->get();
 
         // Ambil berita aktif
-        $berita = Berita::where('status', 1)
+        $berita = Berita::where('status', 'published')
             ->latest('tanggal_terbit')
             ->take(6)
             ->get();
